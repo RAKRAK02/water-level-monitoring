@@ -2,10 +2,10 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>해온구 침수지도 | HYDRO</title>
-<link rel="stylesheet" href="style-v2.6.css">
+<link rel="stylesheet" href="style-v2.7.css">
 <script defer src="config.js"></script>
-<script defer src="map-v2.6.js"></script>
-<script defer src="app-v2.6.js"></script>
+<script defer src="map-v2.7.js"></script>
+<script defer src="app-v2.7.js"></script>
 </head><body><main>
 <header class="siteHead">
  <div class="brand"><svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1C17 9 5 18 5 27a17 17 0 0 0 34 0C39 18 27 9 22 1" fill="#1356d9"/><path d="M5 25q9-7 17-1t17-1v6q-9 7-17 1T5 31" fill="#fff"/><path d="M6 33q8-7 16-1t16-1a17 17 0 0 1-32 2" fill="#00aab9"/></svg><div>해온구 침수지도<small>HYDRO</small></div></div>
@@ -47,7 +47,7 @@
   <aside id="details"><button id="collapse" aria-label="관측 정보 접기" aria-expanded="true" aria-controls="detailBody"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
    <div id="detailBody">
    <section class="float stations"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> 관측 거점 <small>센서값 · ADC</small></h2><div id="stationList"></div></section>
-   <section class="float result"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a1.6 1.6 0 1 1-3.2 0A1.6 1.6 0 1 1 16 4ZM4 21l5-6 2-7 3 1 2 4 4 1M6 12l1-3 4-1m-1 5 5 3 1 5"/></svg> 길찾기 결과</h2><div id="routeResult" role="status"></div><p class="note">스케치 기반 가상 거리. 관측 영향권 및 비관측 도로 통행 가정은 기존과 동일합니다. 실제 대피 안내용이 아닙니다.</p></section>
+   <section class="float result"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a1.6 1.6 0 1 1-3.2 0A1.6 1.6 0 1 1 16 4ZM4 21l5-6 2-7 3 1 2 4 4 1M6 12l1-3 4-1m-1 5 5 3 1 5"/></svg> 길찾기 결과</h2><div id="routeResult" role="status"></div><p class="note">스케치 기반 가상 거리. 우회 연결도로는 센서 영향권에서 제외합니다. 비관측 도로는 통행 가능한 것으로 가정합니다. 실제 대피 안내용이 아닙니다.</p></section>
    </div>
   </aside>
   <div class="mapFoot"><span>해온구 · 가상 침수 대피 지도</span><div id="ruler"></div></div>
