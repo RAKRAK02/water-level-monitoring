@@ -2,10 +2,10 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>해온구 침수지도 | HYDRO</title>
-<link rel="stylesheet" href="style-v2.3.css">
+<link rel="stylesheet" href="style-v2.4.css">
 <script defer src="config.js"></script>
-<script defer src="map-v2.3.js"></script>
-<script defer src="app-v2.3.js"></script>
+<script defer src="map-v2.4.js"></script>
+<script defer src="app-v2.4.js"></script>
 </head><body><main>
 <header class="siteHead">
  <div class="brand"><svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1C17 9 5 18 5 27a17 17 0 0 0 34 0C39 18 27 9 22 1" fill="#1356d9"/><path d="M5 25q9-7 17-1t17-1v6q-9 7-17 1T5 31" fill="#fff"/><path d="M6 33q8-7 16-1t16-1a17 17 0 0 1-32 2" fill="#00aab9"/></svg><div>해온구 침수지도<small>HYDRO</small></div></div>
@@ -25,7 +25,7 @@
   <div id="viewport" tabindex="0" aria-label="해온구 가상 지도. 방향키로 이동, 더하기와 빼기 키로 확대, 축소합니다.">
    <canvas id="baseMap" aria-hidden="true"></canvas><canvas id="wayMap" aria-hidden="true"></canvas>
    <div id="markers"></div>
-   <div id="pickHint" role="status" hidden>도로를 눌러 출발점을 선택하세요. <button id="cancelPick">취소</button></div>
+   <div id="pickHint" role="status" hidden>교차점을 눌러 출발점을 선택하세요. <button id="cancelPick">취소</button></div>
   </div>
   <div class="leftSlot">
    <section class="float filters"><button id="layers" aria-expanded="true" aria-controls="layerList"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> 지도 설정 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -33,6 +33,7 @@
    <label><input type="checkbox" id="showRoads" checked>관측 도로</label>
    <label><input type="checkbox" id="showText" checked>지명·시설명</label>
    <label><input type="checkbox" id="showBuildings" checked>건물 윤곽</label>
+   <label><input type="checkbox" id="showLengths" checked>도로 구간 길이</label>
    </div></section>
    <section class="float key"><h3>도로 상태 <small>센서값 · ADC</small></h3>
     <div class="normal">정상 <span>701 이상</span></div>
@@ -47,7 +48,7 @@
   <aside id="details"><button id="collapse" aria-label="관측 정보 접기" aria-expanded="true" aria-controls="detailBody"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
    <div id="detailBody">
    <section class="float stations"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> 관측 거점 <small>센서값 · ADC</small></h2><div id="stationList"></div></section>
-   <section class="float result"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a1.6 1.6 0 1 1-3.2 0A1.6 1.6 0 1 1 16 4ZM4 21l5-6 2-7 3 1 2 4 4 1M6 12l1-3 4-1m-1 5 5 3 1 5"/></svg> 길찾기 결과</h2><div id="routeResult" role="status"></div><p class="note">센서 주변 약 405m와 연결된 주요 도로에 상태를 적용합니다. 가상 영향권이며, 비관측 도로는 통행 가능으로 가정합니다.</p></section>
+   <section class="float result"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a1.6 1.6 0 1 1-3.2 0A1.6 1.6 0 1 1 16 4ZM4 21l5-6 2-7 3 1 2 4 4 1M6 12l1-3 4-1m-1 5 5 3 1 5"/></svg> 길찾기 결과</h2><div id="routeResult" role="status"></div><p class="note">스케치 기반 가상 거리. 관측 영향권 및 비관측 도로 통행 가정은 기존과 동일합니다. 실제 대피 안내용이 아닙니다.</p></section>
    </div>
   </aside>
   <div class="mapFoot"><span>해온구 · 가상 침수 대피 지도</span><div id="ruler"></div></div>
