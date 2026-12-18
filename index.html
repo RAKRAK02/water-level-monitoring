@@ -2,10 +2,10 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>해온구 침수지도 | HYDRO</title>
-<link rel="stylesheet" href="style-v2.2.css">
+<link rel="stylesheet" href="style-v2.3.css">
 <script defer src="config.js"></script>
-<script defer src="map-v2.2.js"></script>
-<script defer src="app-v2.2.js"></script>
+<script defer src="map-v2.3.js"></script>
+<script defer src="app-v2.3.js"></script>
 </head><body><main>
 <header class="siteHead">
  <div class="brand"><svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1C17 9 5 18 5 27a17 17 0 0 0 34 0C39 18 27 9 22 1" fill="#1356d9"/><path d="M5 25q9-7 17-1t17-1v6q-9 7-17 1T5 31" fill="#fff"/><path d="M6 33q8-7 16-1t16-1a17 17 0 0 1-32 2" fill="#00aab9"/></svg><div>해온구 침수지도<small>HYDRO</small></div></div>
@@ -17,7 +17,7 @@
    <strong><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6a2.6 2.6 0 1 1-5.2 0A2.6 2.6 0 1 1 8 6Zm0 0h8a3 3 0 0 1 0 6H8a3 3 0 1 0 0 6h10m-2.5-3.5L19 18l-3.5 3.5"/></svg> 길찾기</strong>
    <label><span>출발</span><select id="routeFrom" aria-label="출발지"></select></label>
    <span class="dir">→</span>
-   <label><span>도착</span><select id="routeTo" aria-label="도착 거점"></select></label>
+   <label><span>도착</span><select id="routeTo" aria-label="도착지"></select></label>
    <button class="primary" id="focusRoute"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5m0 6v5h-5M9 20H4v-5"/></svg> 경로 맞춤</button>
    <button id="demoToggle" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7Zm6 10h4v6h-4Z"/></svg> <span>시뮬레이션</span></button>
  </div>
@@ -25,6 +25,7 @@
   <div id="viewport" tabindex="0" aria-label="해온구 가상 지도. 방향키로 이동, 더하기와 빼기 키로 확대, 축소합니다.">
    <canvas id="baseMap" aria-hidden="true"></canvas><canvas id="wayMap" aria-hidden="true"></canvas>
    <div id="markers"></div>
+   <div id="pickHint" role="status" hidden>도로를 눌러 출발점을 선택하세요. <button id="cancelPick">취소</button></div>
   </div>
   <div class="leftSlot">
    <section class="float filters"><button id="layers" aria-expanded="true" aria-controls="layerList"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> 지도 설정 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -38,6 +39,7 @@
     <div class="caution">주의 <span>401–700</span></div>
     <div class="closed">통제 <span>400 이하</span></div>
     <div class="unknown">미확인 <span>수신 지연·없음</span></div>
+    <div class="assumed">비관측 도로</div>
     <div class="way">안내 경로</div>
    </section>
   </div>
@@ -45,10 +47,10 @@
   <aside id="details"><button id="collapse" aria-label="관측 정보 접기" aria-expanded="true" aria-controls="detailBody"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
    <div id="detailBody">
    <section class="float stations"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> 관측 거점 <small>센서값 · ADC</small></h2><div id="stationList"></div></section>
-   <section class="float result"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a1.6 1.6 0 1 1-3.2 0A1.6 1.6 0 1 1 16 4ZM4 21l5-6 2-7 3 1 2 4 4 1M6 12l1-3 4-1m-1 5 5 3 1 5"/></svg> 길찾기 결과</h2><div id="routeResult" role="status"></div><p class="note">관측되지 않은 도로는 통행 가능하다고 가정합니다.</p></section>
+   <section class="float result"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a1.6 1.6 0 1 1-3.2 0A1.6 1.6 0 1 1 16 4ZM4 21l5-6 2-7 3 1 2 4 4 1M6 12l1-3 4-1m-1 5 5 3 1 5"/></svg> 길찾기 결과</h2><div id="routeResult" role="status"></div><p class="note">센서 주변 약 405m와 연결된 주요 도로에 상태를 적용합니다. 가상 영향권이며, 비관측 도로는 통행 가능으로 가정합니다.</p></section>
    </div>
   </aside>
-  <div class="mapFoot"><span>가상 지역 · 실험용</span><div id="ruler"></div></div>
+  <div class="mapFoot"><span>해온구 · 가상 침수 대피 지도</span><div id="ruler"></div></div>
   <section id="demoControls" class="float" hidden>
    <div class="demoTop"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7Zm6 10h4v6h-4Z"/></svg> 모의 센서값</h2><button id="stopDemo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg> 종료</button></div>
    <p>이 화면에만 적용되며 실제 측정 기록은 유지됩니다.</p>
